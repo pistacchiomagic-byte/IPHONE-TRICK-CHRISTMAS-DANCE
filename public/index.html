@@ -6,40 +6,39 @@
 <title>iPhone Trick Christmas Dance — iOS 26</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { height:100%; background:#000; overflow:hidden; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  #stage { position:fixed; inset:0; background:#000; }
-  video { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
-  #tap { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; text-align:center; background:rgba(0,0,0,.35); cursor:pointer; z-index:2; padding:24px; }
-  #tap .play { font-size:72px; line-height:1; }
-  #tap h1 { font-size:22px; font-weight:700; }
-  #tap p { font-size:16px; opacity:.9; }
+  html, body { height:100%; overflow:hidden; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#8b0000 url("poster.jpg") center/cover no-repeat; }
+  #stage { position:fixed; inset:0; }
+  video { width:100%; height:100%; object-fit:cover; display:block; background:transparent; }
+  #tap { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; background:transparent; }
+  #tap .play { width:76px; height:76px; border-radius:50%; background:rgba(255,255,255,.85); color:#000; font-size:34px; line-height:76px; text-align:center; padding-left:6px; box-shadow:0 4px 20px rgba(0,0,0,.35); }
   #tap.hidden { display:none; }
+  #hint { position:fixed; left:0; right:0; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:2; text-align:center; color:#fff; font-size:15px; font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.7); pointer-events:none; }
+  #hint.hidden { display:none; }
   #dl { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:3; background:#fff; color:#000; border-radius:999px; padding:12px 20px; font-size:16px; font-weight:700; text-decoration:none; box-shadow:0 4px 20px rgba(0,0,0,.4); white-space:nowrap; }
   #dl.hidden { display:none; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <video id="v" src="video.mp4" playsinline preload="auto" loop></video>
+  <video id="v" src="video.mp4" poster="poster.jpg" playsinline preload="auto" loop></video>
 </div>
-<div id="tap">
-  <div class="play">▶</div>
-  <h1>iPhone Trick Christmas Dance</h1>
-  <p>Tocca lo schermo per far partire la magia</p>
-</div>
+<div id="tap"><div class="play">▶</div></div>
+<div id="hint">Tocca lo schermo per far partire la magia</div>
 <a id="dl" class="hidden" href="video.mp4" download="iPhone-Trick-Christmas-Dance-iOS26.mp4">⬇ Scarica il video</a>
 <script>
   var v = document.getElementById('v');
   var tap = document.getElementById('tap');
+  var hint = document.getElementById('hint');
   var dl = document.getElementById('dl');
   function start() {
     tap.classList.add('hidden');
+    hint.classList.add('hidden');
     dl.classList.remove('hidden');
     v.play();
   }
   tap.addEventListener('click', start);
   v.addEventListener('click', function(){ if (v.paused) { v.play(); } else { v.pause(); } });
-  document.addEventListener('keydown', function(e){ if (e.code === 'Space' || e.code === 'Enter') start(); });
+  v.load();
 </script>
 </body>
 </html>
